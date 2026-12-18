@@ -1,0 +1,4 @@
+import {autoDirectProject,qualityReport,hookVariants,exportSpec} from './scene-director-v2.js';
+const el=id=>document.getElementById(id);let output;
+el('plan').addEventListener('click',()=>{const lines=el('script').value.split('\n').map(text=>text.trim()).filter(Boolean).slice(0,100).map((text,i)=>({text,speaker:i%2?'vesper':'clove'}));const project=autoDirectProject({title:el('title').value,hook:el('hook').value,lines,captions:true,exportPreset:el('preset').value});output={project,quality:qualityReport(project),hooks:hookVariants(project),exportSpec:exportSpec(project.exportPreset)};el('result').textContent=JSON.stringify(output,null,2);el('save').disabled=false;});
+el('save').addEventListener('click',()=>{if(!output)return;const url=URL.createObjectURL(new Blob([JSON.stringify(output,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='afterhours-plan.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
