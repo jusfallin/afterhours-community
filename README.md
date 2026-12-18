@@ -1,8 +1,15 @@
-# AfterHours Community
+# AfterHours Community — Scene Planner
 
-A standalone, local-first scene planner for short-form video production. The release candidate plans dialogue beats, shots, cutaways, hook variants and quality checks, and exports JSON scene plans. It does not render video or synthesize audio.
+A dependency-free extraction of the AfterHours v2 scene director for short-form video planning. It generates dialogue beats, shot suggestions, cutaways, hook templates, quality checks and JSON scene plans. It does not render video or synthesize audio. Hook templates are not fact-checked claims.
 
-## Status
-Initial repository setup. Source publication and licensing review are pending. No adoption metrics or contributor claims have been verified.
+## Quick start
+Clone this repository and run `python3 -m http.server 8000 --directory public`, then visit http://localhost:8000. Enter dialogue (one line per beat), choose a planning preset, select Direct scenes and save the JSON plan. No API keys required.
 
-The original AfterHours studio and private assets are outside the scope of this repository.
+## Tests
+Run `npm test` using Node.js 22 or newer.
+
+## Contributing
+Report reproducible issues with sample dialogue and expected results. Pull requests should include tests for changed behavior.
+
+## License and scope
+MIT. Private artwork, audio, publishing integrations and channel configuration are excluded. This is an initial release; no adoption metrics are claimed.
